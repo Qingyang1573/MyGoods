@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:name="interior" android:fillColor="#145555"
+        android:pathData="M29,48.7 Q28.1,47.4 30.2,46.4 L51,37.9 Q53.1,37.1 55.1,37.9 L77.1,45.6 Q79.7,46.6 78.7,48.5 L54.7,60.3 Z" />
+    <path android:name="coralDivider" android:pathData="M31.8,36.8 Q31.3,34.8 33.5,34.1 L41.5,31.6 Q42.8,31.2 43.8,32.1 L46.1,33.9 L55.9,30.7 Q58,30.1 58.4,32.2 L62.4,50.6 L36,58.8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="36" android:startY="33" android:endX="51" android:endY="54"
+                android:startColor="#FFAB8F" android:endColor="#E96D68" />
+        </aapt:attr>
+    </path>
+    <path android:name="indexCard" android:pathData="M39.6,40.4 Q39.2,38.5 41,37.9 L54.8,33.4 L56,30.2 Q56.4,28.9 57.8,28.4 L65.8,25.8 Q68,25.1 68.4,27.4 L72.4,50.7 L43.5,61 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="45" android:startY="35" android:endX="66" android:endY="55"
+                android:startColor="#FFF0BC" android:endColor="#EEC26C" />
+        </aapt:attr>
+    </path>
+    <path android:name="cardHeading" android:fillColor="#AA7046"
+        android:pathData="M44,41.5 L57.5,37.1 Q58.2,36.9 58.4,37.6 L58.6,38.5 Q58.7,39 58,39.3 L44.5,43.7 Z" />
+    <path android:name="cardLine" android:fillColor="#D4A365"
+        android:pathData="M44.9,46 L53.3,43.3 L53.7,45 L45.3,47.7 Z" />
+    <path android:name="drawerFront" android:pathData="M28,48 Q28,46.9 29.2,47.5 L38,51.1 L38.5,54.2 Q38.8,56 40.3,56.6 L44.5,58.4 Q46.2,59 46.6,57.6 L47,54.8 L54.2,57.7 L54.2,79.2 Q53.1,79.4 52,78.9 L30.7,69.5 Q28.7,68.6 28.7,66.8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="30" android:startY="48" android:endX="55" android:endY="77"
+                android:startColor="#B9F4D4" android:endColor="#4AC4AB" />
+        </aapt:attr>
+    </path>
+    <path android:name="drawerSide" android:pathData="M54.2,57.7 L78.3,46.9 Q79.6,46.4 79.5,48.1 L78.7,66.7 Q78.6,68.8 77.1,69.6 L56,78.7 Q55.2,79.1 54.2,79.2 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="55" android:startY="54" android:endX="78" android:endY="73"
+                android:startColor="#5AD5B9" android:endColor="#188C88" />
+        </aapt:attr>
+    </path>
+</vector>

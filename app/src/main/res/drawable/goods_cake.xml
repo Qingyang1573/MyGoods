@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp" android:height="32dp"
+    android:viewportWidth="32" android:viewportHeight="32">
+    <path
+        android:fillColor="@color/goods_ochre"
+        android:pathData="M4,15 L22,6 L28,12 L28,26 L4,27 Z" />
+    <path
+        android:fillColor="@color/goods_cream"
+        android:pathData="M4,16 L28,13 L28,17 L4,21 Z M4,22 L28,19 L28,22 L4,25 Z" />
+    <path
+        android:fillColor="@color/goods_peach"
+        android:pathData="M4,15 L22,6 L28,12 L27,15 L5,18 Z" />
+    <path
+        android:fillColor="@color/goods_rose"
+        android:pathData="M14,8 a4,4 0,1 0,8,0 a4,4 0,1 0,-8,0 Z" />
+    <path
+        android:strokeColor="@color/goods_teal"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M18,5 Q18,3 21,2" />
+</vector>

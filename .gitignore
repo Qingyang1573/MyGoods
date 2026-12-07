@@ -1,0 +1,11 @@
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.android-sdk/
+.playwright-cli/
+*.iml
+.idea/
+
+.DS_Store
+output/

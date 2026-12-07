@@ -1,0 +1,396 @@
+<div id="mygoods-preview" class="viz-dotted-background" lang="zh-CN">
+  <div class="mg-phone" aria-label="MyGoods 手机交互原型">
+    <div class="mg-status"><span>9:41</span><span>MyGoods · 示例数据</span><i data-lucide="battery-full" aria-hidden="true"></i></div>
+    <div id="mg-content"></div>
+    <nav class="mg-nav" aria-label="主导航">
+      <button data-nav="home"><i data-lucide="package" aria-hidden="true"></i><span>物品</span></button>
+      <button data-nav="stats"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i><span>统计</span></button>
+      <button data-nav="manage"><i data-lucide="sliders-horizontal" aria-hidden="true"></i><span>管理</span></button>
+    </nav>
+    <div class="mg-gesture" aria-hidden="true"></div>
+  </div>
+</div>
+<style>
+#mygoods-preview{padding:24px 0;color-scheme:light dark}
+#mygoods-preview *{box-sizing:border-box}
+#mygoods-preview .mg-phone{--mg-bg:light-dark(#faf9f6,#17191c);--mg-surface:light-dark(#fffefa,#202327);--mg-ink:light-dark(#22272d,#eeede8);--mg-sub:light-dark(#70757c,#a8adb5);--mg-line:light-dark(#e4e3df,#34383d);--mg-accent:light-dark(#304d73,#b2c9e5);--mg-on:light-dark(#ffffff,#17273c);--mg-soft:light-dark(#eeeef0,#2a3039);--mg-warm:light-dark(#f4eedf,#363127);--mg-danger:light-dark(#ad4239,#ffb1a7);--mg-chart-1:light-dark(#416582,#8fb7d5);--mg-chart-2:light-dark(#86a49a,#94b3a5);--mg-chart-3:light-dark(#bd9b65,#d2b17d);--mg-chart-4:light-dark(#7e809d,#aaa9ca);--mg-chart-5:light-dark(#a57664,#c89b88);--mg-chart-6:light-dark(#455852,#75988a);max-width:420px;min-width:0;margin:auto;background:var(--mg-bg);color:var(--mg-ink);border:1px solid var(--mg-line);border-radius:22px;overflow:hidden;box-shadow:0 18px 50px light-dark(#262c3310,#00000030);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+#mygoods-preview button,#mygoods-preview input,#mygoods-preview select,#mygoods-preview textarea{font:inherit;color:inherit}
+#mygoods-preview button{cursor:pointer;min-height:44px;border:0;background:none;padding:9px 12px;border-radius:7px;transition:background .15s}
+#mygoods-preview button:focus-visible,#mygoods-preview input:focus-visible,#mygoods-preview select:focus-visible,#mygoods-preview textarea:focus-visible{outline:2px solid var(--mg-accent);outline-offset:2px}
+#mygoods-preview button:disabled{opacity:.5;cursor:default}
+#mygoods-preview h1,#mygoods-preview h2,#mygoods-preview p{margin:0}
+#mygoods-preview h1{font-size:27px;line-height:1.3;font-weight:550;letter-spacing:-.7px}
+#mygoods-preview h2{font-size:15px;font-weight:600;letter-spacing:.1px}
+#mygoods-preview .mg-status{display:flex;align-items:center;justify-content:space-between;padding:14px 24px 6px;font-size:11px;font-weight:500;color:var(--mg-sub)}
+#mygoods-preview i[data-lucide],#mygoods-preview svg.lucide{width:19px;height:19px;flex-shrink:0;stroke-width:1.5}
+#mygoods-preview .mg-status svg{width:18px;height:18px}
+#mygoods-preview .mg-page{padding:24px;min-height:590px}
+#mygoods-preview .mg-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+#mygoods-preview .mg-kicker{font-size:10px;font-weight:500;letter-spacing:1.8px;color:var(--mg-sub);margin-bottom:8px}
+#mygoods-preview .mg-sub{color:var(--mg-sub);font-size:12px;overflow-wrap:anywhere}
+#mygoods-preview .mg-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#mygoods-preview .mg-between{display:flex;gap:10px;justify-content:space-between;align-items:center}
+#mygoods-preview .mg-primary{background:var(--mg-ink);color:var(--mg-bg);font-weight:500}
+#mygoods-preview .mg-heading .mg-primary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%}
+#mygoods-preview .mg-secondary{background:var(--mg-soft);color:var(--mg-ink)}
+#mygoods-preview .mg-block{width:100%}
+#mygoods-preview .mg-search{display:flex;align-items:center;gap:8px;background:transparent;border-bottom:1px solid var(--mg-line);padding:0 0 4px;margin-bottom:14px;color:var(--mg-sub)}
+#mygoods-preview input,#mygoods-preview select,#mygoods-preview textarea{background:var(--mg-surface);border:1px solid var(--mg-line);border-radius:6px;padding:11px 12px;width:100%;min-width:0;min-height:46px}
+#mygoods-preview .mg-search input{border:0;background:none;padding-left:0;outline-offset:-2px}
+#mygoods-preview .mg-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--mg-line);margin-bottom:15px}
+#mygoods-preview .mg-tabs button{padding:10px 0;font-size:13px;border-radius:0;border-bottom:2px solid transparent;color:var(--mg-sub)}
+#mygoods-preview .mg-tabs button[aria-pressed=true]{border-color:var(--mg-ink);color:var(--mg-ink);font-weight:600}
+#mygoods-preview .mg-filter{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;border:1px solid var(--mg-line);background:transparent;padding:7px 10px}
+#mygoods-preview .mg-chips{display:flex;flex-wrap:wrap;gap:6px}
+#mygoods-preview .mg-chip{background:var(--mg-soft);color:var(--mg-sub);border-radius:3px;padding:3px 6px;font-size:11px;display:inline-block}
+#mygoods-preview button.mg-chip{font-size:12px;min-height:38px;padding:6px 10px}
+#mygoods-preview button.mg-chip[aria-pressed=true]{background:var(--mg-accent);color:var(--mg-on)}
+#mygoods-preview .mg-summary{margin:20px 0 25px;padding:16px 0 18px;border-top:1px solid var(--mg-line);border-bottom:1px solid var(--mg-line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+#mygoods-preview .mg-number{font-size:27px;line-height:1.3;font-weight:500;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+#mygoods-preview .mg-list{display:grid;gap:0;margin-top:9px}
+#mygoods-preview .mg-item{width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;border-bottom:1px solid var(--mg-line);border-radius:0;padding:9px 0;background:transparent}
+#mygoods-preview .mg-icon{display:flex;align-items:center;justify-content:center;width:30px;height:34px;flex-shrink:0;background:var(--mg-soft);border-radius:4px;color:var(--mg-accent);margin-top:2px}
+#mygoods-preview .mg-icon svg{width:24px;height:24px}
+#mygoods-preview .mg-item-body{flex:1;min-width:0}
+#mygoods-preview .mg-title{font-size:15px;font-weight:550;overflow-wrap:anywhere}
+#mygoods-preview .mg-item .mg-chips{margin-top:3px;flex-wrap:nowrap;gap:4px;min-width:0}
+#mygoods-preview .mg-item .mg-chip{padding:1px 5px;line-height:17px;max-width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#mygoods-preview .mg-item .mg-more-tags{flex-shrink:0}
+#mygoods-preview .mg-item-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;line-height:21px}
+#mygoods-preview .mg-item-top .mg-title{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#mygoods-preview .mg-item-meta{display:flex;justify-content:space-between;gap:6px;font-size:11px;line-height:17px;color:var(--mg-sub);margin-top:1px}
+#mygoods-preview .mg-item-brand{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+#mygoods-preview .mg-item-status{flex-shrink:0;white-space:nowrap}
+#mygoods-preview .mg-item-date{display:block;color:var(--mg-sub);font-size:11px;line-height:17px;margin-top:2px}
+#mygoods-preview [data-screen=home] .mg-heading{margin-bottom:14px}
+#mygoods-preview [data-screen=home] .mg-summary{margin:13px 0 17px;padding:11px 0 12px}
+#mygoods-preview .mg-item .mg-between{margin-bottom:2px}
+#mygoods-preview .mg-item .mg-count{white-space:nowrap;font-size:12px;color:var(--mg-sub);font-variant-numeric:tabular-nums}
+#mygoods-preview .mg-nav{display:grid;grid-template-columns:repeat(3,1fr);padding:8px 20px 0;background:var(--mg-bg);border-top:1px solid var(--mg-line)}
+#mygoods-preview .mg-nav button{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--mg-sub);font-size:11px;border-radius:0;border-top:2px solid transparent}
+#mygoods-preview .mg-nav button[aria-current=page]{color:var(--mg-ink);border-color:var(--mg-ink)}
+#mygoods-preview .mg-gesture{width:95px;height:3px;background:var(--mg-ink);opacity:.6;border-radius:8px;margin:13px auto 8px}
+#mygoods-preview .mg-back{display:flex;align-items:center;gap:6px;padding-left:0;margin-bottom:8px;color:var(--mg-sub)}
+#mygoods-preview .mg-panel{padding:18px 0;border-bottom:1px solid var(--mg-line);margin:12px 0;background:transparent;border-radius:0}
+#mygoods-preview .mg-label{display:block;font-size:12px;font-weight:500;margin-bottom:6px;color:var(--mg-sub)}
+#mygoods-preview .mg-field{display:block;margin-bottom:18px}
+#mygoods-preview .mg-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#mygoods-preview .mg-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#mygoods-preview .mg-metric{padding:12px 0}
+#mygoods-preview .mg-metric .mg-number{font-size:23px;margin-top:4px}
+#mygoods-preview .mg-separator{border:0;border-top:1px solid var(--mg-line);margin:16px 0}
+#mygoods-preview .mg-notice{background:var(--mg-warm);padding:12px 14px;border-radius:5px;margin:12px 0;font-size:12px}
+#mygoods-preview .mg-empty{padding:35px 5px;text-align:center;color:var(--mg-sub)}
+#mygoods-preview .mg-timeline{border-left:1px solid var(--mg-line);padding-left:14px;margin:14px 5px;display:grid;gap:12px}
+#mygoods-preview .mg-toast{padding:12px;background:var(--mg-ink);color:var(--mg-bg);border-radius:6px;margin-bottom:16px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px}
+#mygoods-preview .mg-toast button{color:inherit;min-height:36px;padding:4px 8px;white-space:nowrap}
+#mygoods-preview .mg-bar-row{display:grid;grid-template-columns:36px minmax(0,1fr) 42px;gap:9px;align-items:center;font-size:12px;margin:14px 0}
+#mygoods-preview .mg-bars{display:grid;gap:5px}
+#mygoods-preview .mg-bar{height:7px;background:var(--mg-chart-1);border-radius:1px}
+#mygoods-preview .mg-bar.used{background:var(--mg-chart-2)}
+#mygoods-preview [data-screen=stats] [data-sort]{display:none}
+#mygoods-preview .mg-error{color:var(--mg-danger);font-size:12px;margin:12px 0}
+#mygoods-preview details summary{min-height:44px;padding:12px 0;cursor:pointer;color:var(--mg-sub);font-size:12px}
+#mygoods-preview .mg-nav-row{width:100%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--mg-line);border-radius:0;text-align:left;padding:16px 0}
+#mygoods-preview .mg-icon-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#mygoods-preview .mg-icon-grid button{padding:8px 4px}
+#mygoods-preview .mg-icon-grid button[aria-pressed=true]{background:var(--mg-soft);color:var(--mg-accent)}
+#mygoods-preview .mg-edit-link{display:inline-flex;align-items:center;gap:6px;color:var(--mg-accent);font-size:12px;padding:8px 0;text-align:left}
+#mygoods-preview .mg-edit-scope{color:var(--mg-sub);font-size:12px;padding:12px 0 18px;margin-bottom:18px;border-bottom:1px solid var(--mg-line)}
+#mygoods-preview #mg-precision{width:120px;font-size:12px;margin-bottom:8px}
+#mygoods-preview .mg-batch-price{font-size:20px;letter-spacing:-.4px;margin-top:5px}
+#mygoods-preview .mg-stats-tabs{display:flex;gap:24px;border-bottom:1px solid var(--mg-line);margin-bottom:20px}
+#mygoods-preview .mg-stats-tabs button{border-bottom:2px solid transparent;border-radius:0;padding:8px 0 12px;color:var(--mg-sub)}
+#mygoods-preview .mg-stats-tabs button[aria-pressed=true]{border-color:var(--mg-ink);color:var(--mg-ink)}
+#mygoods-preview .mg-stats-filters{display:flex;align-items:flex-end;gap:10px;margin:0 0 22px}
+#mygoods-preview .mg-stats-filters label{flex:1;min-width:0}
+#mygoods-preview .mg-stats-filters select{padding:8px 10px;background:transparent}
+#mygoods-preview .mg-filter-summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 15px}
+#mygoods-preview .mg-filter-token{display:inline-flex;align-items:center;gap:7px;background:var(--mg-soft);color:var(--mg-sub);font-size:12px;padding:6px 9px;min-height:36px;border-radius:4px;max-width:100%;overflow-wrap:anywhere;text-align:left}
+#mygoods-preview .mg-filter-reset{color:var(--mg-sub);font-size:12px;padding:6px;min-height:36px}
+#mygoods-preview .mg-restock-result{font-size:15px;font-weight:500;margin-top:12px}
+#mygoods-preview .mg-wealth{padding:7px 0 24px;border-bottom:1px solid var(--mg-line)}
+#mygoods-preview .mg-wealth-value{font-family:Georgia,'Times New Roman',serif;font-size:43px;letter-spacing:-1.6px;line-height:1.3;font-variant-numeric:tabular-nums;margin:7px 0 14px;overflow-wrap:anywhere}
+#mygoods-preview .mg-wealth-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;margin-bottom:6px}
+#mygoods-preview .mg-wealth-meta small{color:var(--mg-sub);font-size:11px}
+#mygoods-preview .mg-chart-section{padding:25px 0;border-bottom:1px solid var(--mg-line)}
+#mygoods-preview .mg-metric-tabs{display:flex;gap:4px;margin:15px 0 21px}
+#mygoods-preview .mg-metric-tabs button{font-size:12px;flex:1;border-radius:4px;color:var(--mg-sub);padding:7px 4px;min-height:38px}
+#mygoods-preview .mg-metric-tabs button[aria-pressed=true]{color:var(--mg-ink);background:var(--mg-soft)}
+#mygoods-preview .mg-composition{display:grid;grid-template-columns:160px minmax(0,1fr);align-items:center;gap:16px;margin-bottom:18px}
+#mygoods-preview .mg-donut{width:160px;height:160px;position:relative}
+#mygoods-preview .mg-donut svg{width:160px;height:160px;display:block}
+#mygoods-preview .mg-donut-label{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;pointer-events:none;gap:4px}
+#mygoods-preview .mg-ring-value{font-size:19px;letter-spacing:-.5px;max-width:120px;overflow-wrap:anywhere;text-align:center}
+#mygoods-preview .mg-legend{display:grid;gap:13px;min-width:0}
+#mygoods-preview .mg-legend-row{display:grid;grid-template-columns:7px minmax(0,1fr) auto;gap:6px;align-items:start;font-size:12px}
+#mygoods-preview .mg-dot{display:inline-block;width:7px;height:7px;flex-shrink:0;border-radius:50%;margin-top:5px}
+#mygoods-preview .mg-legend-row>span{overflow-wrap:anywhere}
+#mygoods-preview .mg-legend-row small{display:block;font-size:11px;color:var(--mg-sub);margin-top:2px}
+#mygoods-preview .mg-percent{font-size:11px;color:var(--mg-sub);font-variant-numeric:tabular-nums}
+#mygoods-preview .mg-averages{display:grid;gap:21px;margin:20px 0}
+#mygoods-preview .mg-average-row .mg-between{font-size:13px}
+#mygoods-preview .mg-average-track{height:6px;background:var(--mg-soft);margin:9px 0 4px}
+#mygoods-preview .mg-average-track div{height:100%;transition:width .2s ease}
+#mygoods-preview .mg-comparison{margin-top:25px}
+#mygoods-preview .mg-group{padding:19px 0;border-bottom:1px solid var(--mg-line)}
+#mygoods-preview .mg-group-title{display:flex;gap:8px;align-items:center;font-size:14px}
+#mygoods-preview .mg-group-title .mg-dot{margin-top:0}
+#mygoods-preview .mg-group .mg-three{margin:15px 0 10px}
+#mygoods-preview .mg-value{font-size:16px;font-weight:500;letter-spacing:-.3px;margin-top:3px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#mygoods-preview .mg-value small{font-size:11px;font-weight:400}
+#mygoods-preview .mg-group-foot{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--mg-sub)}
+#mygoods-preview .mg-footnote{font-size:11px;color:var(--mg-sub);margin-top:20px}
+@media(max-width:380px){#mygoods-preview{padding:8px 0}#mygoods-preview .mg-phone{border-radius:16px}#mygoods-preview .mg-page{padding:18px}#mygoods-preview h1{font-size:25px}#mygoods-preview .mg-composition{grid-template-columns:132px minmax(0,1fr);gap:10px}#mygoods-preview .mg-donut,#mygoods-preview .mg-donut svg{width:132px;height:132px}#mygoods-preview .mg-ring-value{font-size:16px;max-width:98px}#mygoods-preview .mg-value{font-size:14px}#mygoods-preview .mg-wealth-value{font-size:38px}#mygoods-preview .mg-legend-row{gap:4px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#mygoods-preview *{transition:none!important}}
+</style>
+<script>
+(() => {
+const root=document.getElementById('mygoods-preview');
+const content=root.querySelector('#mg-content');
+const TODAY='2026-11-30';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=n=>`<i data-lucide="${esc(n)}" aria-hidden="true"></i>`;
+const money=n=>'¥'+(n/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const products=[{id:'oat',name:'燕麦羊奶皂',brand:'山间作',category:'手工皂',unit:'块',icon:'soap-dispenser-droplet',kind:'消耗品'}, {id:'charcoal',name:'竹炭洁净皂',brand:'朴物',category:'手工皂',unit:'块',icon:'droplets',kind:'消耗品'}, {id:'olive',name:'橄榄滋润皂',brand:'山间作',category:'手工皂',unit:'块',icon:'leaf',kind:'消耗品'}, {id:'wash',name:'温和洗发水',brand:'日常',category:'洗护',unit:'瓶',icon:'bath',kind:'消耗品'}];
+products.push({id:'pen',name:'日用中性笔',brand:'三木',category:'文具',unit:'支',icon:'pencil',kind:'消耗品'},{id:'towel',name:'棉纱方巾',brand:'织物社',category:'家居',unit:'条',icon:'layers',kind:'耐用品'});
+let items=[],nextId=1;
+function batch(pid,n,price,acquired,production,tags,bid,used=0,active=0){for(let i=0;i<n;i++){let ended=i<used?'2026-11-18':'';items.push({id:nextId++,pid,bid,cost:price===null?null:Math.floor(price/n)+(i<price%n?1:0),acquired,production,tags:[...tags],state:i<used?'out':i<used+active?'active':'stock',started:i<used+active?'2026-10-20':'',ended,reason:ended?'用完':'',source:'手作市集'});}}
+batch('oat',6,12000,'2026-11-01','2026-08',['燕麦','适合干皮','质地坚硬'],'A01',1,1);
+items.filter(i=>i.bid==='A01'&&i.started).forEach(i=>i.started='2026-11-03');
+batch('oat',3,7500,'2026-11-20','2026-10-12',['燕麦','适合干皮'],'A02');
+batch('charcoal',5,9000,'2026-09-10','2026-07',['竹炭','适合油皮','泡沫丰富'],'B01',1,1);
+batch('olive',4,11200,'2026-08-12','2026-06',['适合干皮','容易出胶'],'C01',1,1);
+batch('wash',2,9800,'2026-10-10','',['温和'],'D01',0,1);
+batch('charcoal',2,3600,'2026-07-10','2026-05',['适合油皮'],'B00',2,0);
+items.filter(i=>i.bid==='B00').forEach((i,k)=>{i.started='2026-08-01';i.ended=k?'2026-10-12':'2026-09-14';});
+batch('pen',4,2400,'2026-09-20','2026-06',['日常'],'E01',0,1);
+batch('towel',2,5600,'2026-10-05','',['棉质'],'F01',0,1);
+let tagPool=[...new Set(items.flatMap(i=>i.tags))];
+let state={view:'home',status:'owned',category:'全部类别',brand:'全部品牌',tags:[],mode:'all',query:'',sort:'recent',reason:'全部原因',period:'month',from:'2026-11-01',to:TODAY,pid:'oat',filterReturn:'home',statsTab:'holdings',metric:'cost'};
+let toast='',undo=null,actionBatch='',actionType='',tagTarget='',addPrefill=null;
+const initial=window.openai?.widgetState?.privateContent;
+if(initial?.filters){Object.assign(state,initial.filters);state.view=['home','stats','manage'].includes(initial.view)?initial.view:'home';}
+function remember(){window.openai?.setWidgetState?.({modelContent:{prototype:'MyGoods',screen:state.view,category:state.category,tags:state.tags},privateContent:{view:state.view,filters:{status:state.status,category:state.category,brand:state.brand,tags:state.tags,mode:state.mode,query:state.query,sort:state.sort}}})?.catch(()=>{});}
+window.addEventListener('openai:set_globals',e=>{const saved=e.detail?.globals?.widgetState?.privateContent;if(saved?.filters){Object.assign(state,saved.filters);}});
+const product=id=>products.find(p=>p.id===id);
+const categories=()=>[...new Set(['未分类',...products.map(p=>p.category)])];
+const brandList=(category='全部类别')=>[...new Set(products.filter(p=>category==='全部类别'||p.category===category).map(p=>p.brand).filter(Boolean))];
+const options=(arr,value)=>arr.map(s=>`<option ${s===value?'selected':''}>${esc(s)}</option>`).join('');
+const qty=arr=>{let u={};arr.forEach(i=>{let unit=product(i.pid).unit;u[unit]=(u[unit]||0)+1;});return Object.entries(u).map(([k,v])=>v+' '+k).join(' · ')||'0';};
+const cost=arr=>arr.reduce((s,i)=>s+(i.cost??0),0);
+const totalLabel=arr=>money(cost(arr))+(arr.some(i=>i.cost===null)?` · ${arr.filter(i=>i.cost===null).length} 件未记价`:'');
+function filtered(ignoreStatus=false){return items.filter(i=>{let p=product(i.pid);return (ignoreStatus||(state.status==='owned'?i.state!=='out':i.state===state.status))&&(state.category==='全部类别'||p.category===state.category)&&(state.brand==='全部品牌'||p.brand===state.brand)&&(!state.tags.length||(state.mode==='all'?state.tags.every(t=>i.tags.includes(t)):state.tags.some(t=>i.tags.includes(t))))&&(!state.query||[p.name,p.brand,...i.tags].join(' ').toLowerCase().includes(state.query.toLowerCase()))&&(ignoreStatus||state.status!=='out'||state.reason==='全部原因'||i.reason===state.reason);});}
+function chips(tags){return tags.map(t=>`<span class="mg-chip">${esc(t)}</span>`).join('');}
+function header(title,sub='',back=false){return `${back?'<button class="mg-back" data-back>'+icon('arrow-left')+'返回</button>':''}<div class="mg-heading"><div>${sub?`<div class="mg-kicker">${esc(sub)}</div>`:''}<h1>${esc(title)}</h1></div>${!back&&state.view==='home'?'<button class="mg-primary" data-add aria-label="添加物品">'+icon('plus')+'</button>':''}</div>`;}
+function filterValues(source=state){return {category:source.category,brand:source.brand,tags:[...source.tags],mode:source.mode,query:source.query,reason:source.reason};}
+function defaultFilters(){return {category:'全部类别',brand:'全部品牌',tags:[],mode:'all',query:'',reason:'全部原因'};}
+let filterDraft=null,filterTagQuery='',addReturn='home';
+function chooseCategory(target,category){
+  target.category=category;
+  if(target.brand!=='全部品牌'&&!brandList(category).includes(target.brand))target.brand='全部品牌';
+}
+function appliedFilters(){
+  const parts=[];
+  if(state.brand!=='全部品牌')parts.push(`<button class="mg-filter-token" data-remove-filter="brand" aria-label="移除品牌筛选 ${esc(state.brand)}">品牌：${esc(state.brand)} <span aria-hidden="true">×</span></button>`);
+  if(state.query&&state.view==='stats')parts.push(`<button class="mg-filter-token" data-remove-filter="query" aria-label="移除关键词筛选 ${esc(state.query)}">关键词：${esc(state.query)} <span aria-hidden="true">×</span></button>`);
+  state.tags.forEach(t=>parts.push(`<button class="mg-filter-token" data-remove-tag="${esc(t)}" aria-label="移除标签筛选 ${esc(t)}">${esc(t)} <span aria-hidden="true">×</span></button>`));
+  if(state.tags.length>1)parts.push(`<span class="mg-sub">${state.mode==='all'?'同时包含':'包含任一'}</span>`);
+  return parts.length?`<div class="mg-filter-summary">${parts.join('')}<button class="mg-filter-reset" data-clear>清除全部</button></div>`:'';
+}
+function statsFilters(){
+  const active=state.tags.length+(state.brand!=='全部品牌'?1:0)+(state.query?1:0);
+  return `<div class="mg-stats-filters"><label><span class="mg-label">统计范围</span><select id="mg-stat-category" aria-label="统计类别">${options(['全部类别',...categories()],state.category)}</select></label><button class="mg-filter" data-filters>${icon('sliders-horizontal')}筛选${active?' · '+active:''}</button></div>${appliedFilters()}`;
+}
+function filterBar(){return `<div class="mg-row"><button class="mg-filter" data-filters>${icon('sliders-horizontal')}${esc(state.category)}${state.tags.length?' · '+state.tags.length+' 标签':''}</button><button class="mg-filter" data-sort>${icon('arrow-down-wide-narrow')}${state.sort==='production'?'生产日期优先':'最近入库'}</button></div>${appliedFilters()}`;}
+function home(){return header('我的物品','MYGOODS / 好好拥有')+`<label class="mg-search">${icon('search')}<input id="mg-search" aria-label="搜索物品、品牌或标签" placeholder="搜索物品、品牌、标签" value="${esc(state.query)}"></label><div class="mg-tabs" aria-label="物品状态">${[['owned','全部持有'],['stock','库存中'],['active','在用'],['out','已退出']].map(([s,l])=>`<button data-status="${s}" aria-pressed="${state.status===s}">${l}</button>`).join('')}</div>${filterBar()}${state.status==='out'?`<label class="mg-label" style="margin-top:12px">退出原因<select id="mg-reason">${options(['全部原因','用完','丢弃','赠送','出售','遗失','退役'],state.reason)}</select></label>`:''}<div id="mg-list-region"></div>`;}
+function list(){
+  const arr=filtered();
+  const groups=products.map(p=>({p,a:arr.filter(i=>i.pid===p.id)})).filter(g=>g.a.length);
+  groups.sort((a,b)=>state.sort==='production'?(a.a.map(i=>i.production||'9999').sort()[0]).localeCompare(b.a.map(i=>i.production||'9999').sort()[0]):b.a.map(i=>i.acquired).sort().at(-1).localeCompare(a.a.map(i=>i.acquired).sort().at(-1)));
+  return `<div class="mg-summary"><div><div class="mg-sub">${{owned:'当前持有',stock:'未启用库存',active:'当前在用',out:'已退出记录'}[state.status]}</div><div class="mg-number">${arr.length} <span class="mg-sub">件</span></div><div class="mg-sub">${qty(arr)}</div></div><div style="text-align:right"><div class="mg-sub">${groups.length} 种物品 · 购入成本</div><div>${totalLabel(arr)}</div></div></div><div class="mg-between"><h2>物品清单</h2><span class="mg-sub">同款合并 · 点开查看批次</span></div><div class="mg-list">${groups.map(({p,a})=>{
+    const tags=[...new Set(a.flatMap(i=>i.tags))],visibleTags=tags.slice(0,2);
+    const stock=a.filter(i=>i.state==='stock').length,active=a.filter(i=>i.state==='active').length;
+    const status=state.status==='out'?`用完 ${a.filter(i=>i.reason==='用完').length} · 其他 ${a.filter(i=>i.reason!=='用完').length}`:`库存 ${stock} · 在用 ${active}`;
+    const production=a.map(i=>i.production).filter(Boolean).sort()[0]||'未知';
+    return `<button class="mg-item" data-detail="${p.id}" aria-label="${esc(p.name+'，'+(p.brand||'无品牌')+'，'+a.length+' '+p.unit+'，'+status+'，标签：'+(tags.join('、')||'无'))}"><span class="mg-icon">${icon(p.icon)}</span><span class="mg-item-body"><span class="mg-item-top"><span class="mg-title">${esc(p.name)}</span><span class="mg-count">${a.length} ${esc(p.unit)}</span></span><span class="mg-item-meta"><span class="mg-item-brand">${esc(p.brand||'无品牌')} · ${esc(p.category)}</span><span class="mg-item-status">${status}</span></span>${tags.length?`<span class="mg-chips">${visibleTags.map(t=>`<span class="mg-chip">${esc(t)}</span>`).join('')}${tags.length>2?`<span class="mg-chip mg-more-tags">+${tags.length-2}</span>`:''}</span>`:''}${state.sort==='production'?`<span class="mg-item-date">生产：${esc(production)}</span>`:''}</span></button>`;
+  }).join('')||'<div class="mg-empty">没有符合条件的物品<br><button data-clear class="mg-secondary">清除筛选</button></div>'}</div>`;
+}
+function filters(){
+  const f=filterDraft||filterValues();
+  return header('筛选物品','应用后生效，返回取消',true)+`<div class="mg-field"><label class="mg-label" for="mg-filter-query">关键词</label><input id="mg-filter-query" value="${esc(f.query)}" placeholder="名称、品牌或标签"></div><div class="mg-field"><label class="mg-label" for="mg-category">类别</label><select id="mg-category">${options(['全部类别',...categories()],f.category)}</select></div><div class="mg-field"><label class="mg-label" for="mg-brand">品牌</label><select id="mg-brand">${options(['全部品牌',...brandList(f.category)],f.brand)}</select></div><div class="mg-between"><h2>标签</h2><select id="mg-match" aria-label="标签匹配方式" style="width:132px"><option value="all" ${f.mode==='all'?'selected':''}>同时包含</option><option value="any" ${f.mode==='any'?'selected':''}>包含任一</option></select></div><input id="mg-tag-search" aria-label="搜索标签" placeholder="搜索已有标签" value="${esc(filterTagQuery)}" style="margin:14px 0"><div id="mg-filter-tags" class="mg-chips">${filterTags(filterTagQuery)}</div><div style="margin-top:28px" class="mg-two"><button class="mg-secondary" data-reset-filters>重置</button><button class="mg-primary" data-filter-done>应用筛选</button></div>`;
+}
+function filterTags(q){const f=filterDraft||state;return tagPool.filter(t=>t.includes(q)).map(t=>`<button class="mg-chip" data-tag-filter="${esc(t)}" aria-pressed="${f.tags.includes(t)}">${esc(t)}</button>`).join('')||'<span class="mg-sub">没有匹配的标签</span>';}
+function detail(){let p=product(state.pid),a=items.filter(i=>i.pid===p.id),bids=[...new Set(a.map(i=>i.bid))];return header(p.name,p.brand+' / '+p.category,true)+`<button class="mg-edit-link" data-edit-product>${icon('square-pen')} 编辑商品资料</button><div class="mg-three">${[['stock','库存中'],['active','在用'],['out','已退出']].map(([s,l])=>`<div class="mg-metric"><span class="mg-sub">${l}</span><div class="mg-number">${a.filter(i=>i.state===s).length}<span class="mg-sub"> ${p.unit}</span></div></div>`).join('')}</div><div class="mg-chips">${chips([...new Set(a.flatMap(i=>i.tags))])}</div><p class="mg-sub" style="margin-top:8px">以上为同款标签汇总；每件标签可单独修改。</p><div class="mg-between" style="margin-top:22px"><h2>入库批次</h2><button class="mg-secondary" data-restock>再入库</button></div>${bids.map(b=>{let rows=a.filter(i=>i.bid===b),f=rows[0],stock=rows.filter(i=>i.state==='stock').length,active=rows.filter(i=>i.state==='active').length;return `<section class="mg-panel"><div class="mg-between"><span class="mg-title">${esc(f.acquired||'持有日未知')}</span><button class="mg-edit-link" data-edit-batch="${b}" aria-label="编辑 ${esc(f.acquired||'未知日期')} 入库批次">${icon('square-pen')} 编辑批次</button></div><div class="mg-batch-price">${totalLabel(rows)}</div><p class="mg-sub" style="margin-top:7px">生产：${esc(f.production||'未知')} ${f.production.length===7?'（年月）':''}<br>${esc(f.source||'未记录来源')} · ${esc(f.method||'购买')} · 共 ${rows.length} ${esc(p.unit)}</p>${f.batchNote?'<p class="mg-sub">'+esc(f.batchNote)+'</p>':''}<div class="mg-row" style="margin-top:13px"><span class="mg-chip">库存 ${stock}</span><span class="mg-chip">在用 ${active}</span><span class="mg-sub">退出 ${rows.length-stock-active}</span></div><div class="mg-row" style="margin-top:10px">${stock?`<button class="mg-primary" data-action="start" data-batch="${b}">启用</button>`:''}${active||stock?`<button class="mg-secondary" data-action="finish" data-batch="${b}">${p.kind==='耐用品'?'退役':'用完'}</button><button data-action="other" data-batch="${b}">其他退出</button>`:''}</div><details><summary>查看每件记录与标签</summary>${rows.map(i=>`<div style="padding:10px 0;border-top:1px solid var(--mg-line)"><div class="mg-between"><span>#${i.id} · ${{stock:'库存中',active:'在用',out:i.reason}[i.state]}</span><button data-edit-item="${i.id}" class="mg-edit-link">编辑记录</button></div><div class="mg-chips">${chips(i.tags)}</div>${i.note?'<p class="mg-sub">'+esc(i.note)+'</p>':''}<div class="mg-timeline"><span class="mg-sub">${esc(i.acquired||'日期未知')} · 入库</span>${i.started?`<span class="mg-sub">${i.started} · 启用</span>`:''}${i.state==='out'?`<span class="mg-sub">${esc(i.ended||'日期未知')} · ${esc(i.reason)}</span>`:''}</div></div>`).join('')}</details></section>`;}).join('')}`;}
+function action(){let p=product(state.pid),a=items.filter(i=>i.pid===p.id&&i.bid===actionBatch),isStart=actionType==='start';let candidates=a.filter(i=>isStart?i.state==='stock':i.state!=='out').sort((a,b)=>actionType==='finish'?(a.state==='active'?0:1)-(b.state==='active'?0:1):0);return header(isStart?'启用物品':actionType==='finish'?(p.kind==='耐用品'?'退役物品':'标记用完'):'其他退出',p.name,true)+`<form id="mg-action-form"><div class="mg-panel"><label class="mg-label" for="mg-action-count">本次${isStart?'启用':'退出'}数量（${p.unit}）</label><input id="mg-action-count" type="number" min="1" max="${candidates.length}" step="1" value="1" required><div class="mg-sub" style="margin-top:8px">可选 ${candidates.length} ${p.unit} · ${actionType==='finish'?'优先选择在用物品':'仅操作当前批次'}</div><details><summary>展开选择具体物品</summary>${candidates.map((i,k)=>`<label class="mg-row" style="margin-top:10px"><input name="ids" type="checkbox" value="${i.id}" ${k===0?'checked':''} style="width:20px;min-height:24px"><span>#${i.id} · ${i.state==='stock'?'库存中':'在用'} · ${i.cost===null?'价格未知':money(i.cost)}</span></label>`).join('')}</details></div><div class="mg-field"><label class="mg-label" for="mg-action-date">${isStart?'启用':'退出'}日期</label><input id="mg-action-date" name="date" type="date" max="${TODAY}" value="${TODAY}" required></div>${actionType==='other'?'<div class="mg-field"><label class="mg-label">退出原因<select name="reason">'+options(['赠送','丢弃','出售','遗失','退役'],'赠送')+'</select></label></div>':''}${!isStart?'<p class="mg-sub">未启用物品直接退出时，启用日保留为未知。赠送、丢弃等不计入消耗。</p>':''}<p id="mg-error" class="mg-error" role="alert"></p><button class="mg-primary mg-block" type="submit">确认${isStart?'启用':actionType==='finish'?(p.kind==='耐用品'?'退役':'用完'):'退出'}</button></form>`;}
+const icons=[['soap-dispenser-droplet','皂液'],['droplets','水滴'],['leaf','植物'],['bath','洗护'],['sparkles','美妆'],['shirt','衣物'],['footprints','鞋履'],['backpack','箱包'],['pencil','文具'],['book-open','书籍'],['smartphone','数码'],['headphones','耳机'],['lamp','家居'],['wrench','工具'],['dumbbell','运动'],['apple','食品'],['cup-soda','饮品'],['package','其他']];
+function add(){let p=addPrefill,template=p?items.filter(i=>i.pid===p.id).at(-1):null;return header(p?'同款再入库':'添加物品','少填一点，好记一点',true)+`<form id="mg-add-form"><div class="mg-field"><label class="mg-label">物品名称 *</label><input name="name" id="mg-name" list="mg-products" value="${esc(p?.name||'')}" placeholder="例如：燕麦羊奶皂" required><datalist id="mg-products">${products.map(p=>`<option value="${esc(p.name)}">${esc(p.brand)}</option>`).join('')}</datalist><p class="mg-sub">选择同款会带入品牌、类别和标签。</p></div><div class="mg-two"><div class="mg-field"><label class="mg-label">类别</label><input name="category" list="mg-categories" value="${esc(p?.category||(state.category==='全部类别'?'未分类':state.category))}"><datalist id="mg-categories">${options(categories(),'')}</datalist></div><div class="mg-field"><label class="mg-label">品牌</label><input name="brand" list="mg-brands" placeholder="可不填" value="${esc(p?.brand||'')}"><datalist id="mg-brands">${options(brandList(),'')}</datalist></div></div><div class="mg-two"><div class="mg-field"><label class="mg-label">数量 *</label><input name="count" type="number" min="1" max="1000" step="1" value="1" required></div><div class="mg-field"><label class="mg-label">单位</label><input name="unit" value="${esc(p?.unit||'块')}" list="mg-units"><datalist id="mg-units">${options(['块','瓶','支','件','个'],'')}</datalist></div></div><div class="mg-field"><label class="mg-label">本次总价（元）</label><input name="price" type="number" min="0" step="0.01" placeholder="全部数量的总价；未知可留空"><p class="mg-sub">0 元代表免费，留空代表未知。</p></div><div class="mg-field"><label class="mg-label">标签</label><input name="tags" id="mg-add-tags" value="${esc(template?.tags.join('，')||'')}" placeholder="输入标签，用逗号分隔"><div class="mg-chips" style="margin-top:8px">${tagPool.slice(0,8).map(t=>`<button type="button" class="mg-chip" data-add-tag="${esc(t)}">+ ${esc(t)}</button>`).join('')}</div></div><div class="mg-panel"><div class="mg-between"><label class="mg-label" for="mg-production">生产日期</label><select id="mg-precision" style="width:120px"><option value="month">精确到月</option><option value="date">精确到日</option></select></div><input name="production" id="mg-production" type="month" max="2026-11"><p class="mg-sub" style="margin-top:8px">不知道可以留空，同款不会沿用旧生产日期。</p></div><div class="mg-field"><label class="mg-label">持有日</label><input name="acquired" type="date" value="${TODAY}" max="${TODAY}"><p class="mg-sub">整理旧物时可清空，表示日期未知。</p></div><details><summary>更多信息与图标</summary><div class="mg-two"><div class="mg-field"><label class="mg-label">物品性质<select name="kind">${options(['消耗品','耐用品'],p?.kind||'消耗品')}</select></label></div><div class="mg-field"><label class="mg-label">获得方式<select name="method">${options(['购买','赠品','他人赠送','其他'],'购买')}</select></label></div></div><div class="mg-field"><label class="mg-label">来源<input name="source" list="mg-sources" placeholder="店铺、平台或赠送者"></label><datalist id="mg-sources">${options([...new Set(items.map(i=>i.source).filter(Boolean))],'')}</datalist></div><div class="mg-field"><label class="mg-label">初始状态<select name="status" id="mg-new-status"><option value="stock">库存中</option><option value="active">在用</option><option value="out">已退出</option></select></label></div><div id="mg-history-fields" hidden><label class="mg-label">启用日（未知可留空）<input name="started" type="date" max="${TODAY}"></label><div id="mg-exit-fields" hidden><label class="mg-label">退出日（未知可留空）<input name="ended" type="date" max="${TODAY}"></label><label class="mg-label">退出原因<select name="reason">${options(exitReasons(p?.kind||'消耗品'),exitReasons(p?.kind||'消耗品')[0])}</select></label></div></div><div class="mg-field"><label class="mg-label">备注<textarea name="note" rows="2"></textarea></label></div><span class="mg-label">内置图标</span><input type="hidden" name="icon" value="${p?.icon||'soap-dispenser-droplet'}"><div class="mg-icon-grid">${icons.map(([i,l])=>`<button type="button" data-icon="${i}" aria-label="${l}" aria-pressed="${i===(p?.icon||'soap-dispenser-droplet')}">${icon(i)}</button>`).join('')}</div><p class="mg-sub">原型展示常见图标；照片选择在 Android 实现阶段接入。</p></details><p id="mg-error" class="mg-error" role="alert"></p><button class="mg-primary mg-block" type="submit">保存入库</button></form>`;}
+function periodRange(){return state.period==='quarter'?['2026-10-01','2026-12-31']:state.period==='year'?['2026-01-01','2026-12-31']:state.period==='custom'?[state.from,state.to]:['2026-11-01','2026-11-30'];}
+function flowStats(){let all=filtered(true),owned=all.filter(i=>i.state!=='out'),[from,to]=periodRange(),inside=d=>d&&d>=from&&d<=to,entered=all.filter(i=>inside(i.acquired)),used=all.filter(i=>i.reason==='用完'&&inside(i.ended)),other=all.filter(i=>i.state==='out'&&i.reason!=='用完'&&inside(i.ended));let months=['2026-08','2026-09','2026-10','2026-11'],rows=months.map(m=>({m,in:all.filter(i=>i.acquired.startsWith(m)).length,out:all.filter(i=>i.reason==='用完'&&i.ended.startsWith(m)).length})),max=Math.max(1,...rows.flatMap(r=>[r.in,r.out]));let samples=used.filter(i=>i.started&&i.ended),days=samples.length?Math.round(samples.reduce((s,i)=>s+(Date.parse(i.ended)-Date.parse(i.started))/86400000,0)/samples.length):null;let soap=all.filter(i=>product(i.pid).category==='手工皂'),recent=soap.filter(i=>i.reason==='用完'&&i.ended>='2026-08-01'&&i.ended<='2026-10-31').length,stock=soap.filter(i=>i.state==='stock').length;
+return header('持有与消耗','MYGOODS / INSIGHTS')+statsNav()+statsFilters()+`<div class="mg-summary"><div><div class="mg-sub">当前持有 · 不随期间变化</div><div class="mg-number">${qty(owned)}</div></div><div style="text-align:right"><span class="mg-sub">购入成本</span><div>${totalLabel(owned)}</div></div></div><select id="mg-period" aria-label="统计期间"><option value="month" ${state.period==='month'?'selected':''}>本月 · 2026 年 11 月</option><option value="quarter" ${state.period==='quarter'?'selected':''}>本季度 · 2026 年第四季度</option><option value="year" ${state.period==='year'?'selected':''}>本年 · 2026 年</option><option value="custom" ${state.period==='custom'?'selected':''}>自定义日期</option></select>${state.period==='custom'?`<div class="mg-two" style="margin-top:10px"><label class="mg-label">开始<input id="mg-from" type="date" value="${state.from}"></label><label class="mg-label">结束<input id="mg-to" type="date" value="${state.to}"></label></div>${from>to?'<p role="alert" class="mg-error">开始日期不能晚于结束日期。</p>':''}`:''}<div class="mg-two"><div class="mg-panel"><span class="mg-sub">期间入库</span><div class="mg-number" style="font-size:23px">${qty(entered)}</div><p class="mg-sub">${totalLabel(entered)}<br>${new Set(entered.map(i=>i.pid)).size} 种商品</p></div><div class="mg-panel"><span class="mg-sub">真正用完</span><div class="mg-number" style="font-size:23px">${qty(used)}</div><p class="mg-sub">${totalLabel(used)}<br>其他退出 ${qty(other)}</p></div></div><div class="mg-panel"><div class="mg-between"><h2>入库与用完</h2><span class="mg-sub">近 4 个月 · 件数</span></div><p class="mg-sub" style="margin:8px 0">深色 入库 / 浅色 用完</p><div role="img" aria-label="近四个月入库与用完件数对比">${rows.map(r=>`<div class="mg-bar-row"><span>${Number(r.m.slice(5))} 月</span><div class="mg-bars"><div class="mg-bar" style="width:${r.in/max*100}%"></div><div class="mg-bar used" style="width:${r.out/max*100}%"></div></div><span>${r.in} / ${r.out}</span></div>`).join('')}</div><p class="mg-sub">件数用于比较流入与流出，不代表混合单位的消耗速度。</p></div><div class="mg-panel"><h2>入库分布</h2>${[...new Set(entered.map(i=>product(i.pid).category))].map(c=>`<div class="mg-between" style="margin-top:12px"><span>${esc(c)}</span><span>${qty(entered.filter(i=>product(i.pid).category===c))}</span></div>`).join('')||'<p class="mg-sub">此期间没有入库记录</p>'}<hr class="mg-separator"><span class="mg-label">单件购入价格</span>${[['0–19.99 元',0,2000],['20–49.99 元',2000,5000],['50 元及以上',5000,Infinity]].map(([l,a,b])=>`<div class="mg-between"><span class="mg-sub">${l}</span><span>${entered.filter(i=>i.cost!==null&&i.cost>=a&&i.cost<b).length} 件</span></div>`).join('')}<p class="mg-sub">未知价格 ${entered.filter(i=>i.cost===null).length} 件</p></div><div class="mg-panel"><h2>消耗分布与周期</h2>${[...new Set(used.map(i=>product(i.pid).category))].map(c=>`<div class="mg-between" style="margin-top:12px"><span>${esc(c)}</span><span>${qty(used.filter(i=>product(i.pid).category===c))}</span></div>`).join('')||'<p class="mg-sub">此期间没有用完记录</p>'}<hr class="mg-separator"><p>平均使用 ${days===null?'—':days} 天</p><p class="mg-sub">${samples.length} 件具备完整日期的已用完样本</p></div>${soap.length?`<section class="mg-panel mg-restock"><h2>补货参考 <span class="mg-sub">/ 手工皂</span></h2><p class="mg-restock-result">${recent?`未启用库存约 ${Math.round(stock/(recent/3))} 个月用量`:'消耗记录不足，暂不估算'}</p><p class="mg-sub" style="margin-top:10px">库存 ${stock} 块 · 8—10 月用完 ${recent} 块<br>按最近 3 个完整月计算，不含在用剩余量。<br>示例完整记录起点：2026-08-01；规格差异会影响估算。</p></section>`:''}<p class="mg-sub">金额为原始购入成本。持有日未知 ${all.filter(i=>!i.acquired).length} 件、退出日未知 ${all.filter(i=>i.state==='out'&&!i.ended).length} 件，未计入对应期间。</p>`;}
+function manage(){return header('整理你的习惯','少一点重复输入')+`<div class="mg-panel"><div class="mg-row">${icon('hard-drive')}<h2>本地优先，随时可用</h2></div><p class="mg-sub" style="margin-top:10px">正式应用将在设备上保存数据。当前为示例原型，操作仅用于体验。</p></div>${[['tags','标签管理',tagPool.length+' 个标签'],['catalog','类别、品牌与来源','复用已有资料'],['backup','备份与恢复','本地文件'],['export','导出表格','用于自行分析']].map(([key,l,sub])=>`<button class="mg-nav-row" data-manage="${key}"><span>${l}<span class="mg-sub" style="display:block">${sub}</span></span>${icon('chevron-right')}</button>`).join('')}<div class="mg-notice">示例日期：2026 年 11 月 30 日。刷新原型会重置示例物品。</div>`;}
+function tagPage(){return header('标签管理','跨品牌，按特点找到物品',true)+`<form id="mg-tag-create" class="mg-row"><input name="tag" placeholder="新增标签" aria-label="新标签" style="flex:1" required><button class="mg-primary">添加</button></form><div class="mg-list">${tagPool.map(t=>`<div class="mg-panel" style="margin:0"><div class="mg-between"><span>${esc(t)} <span class="mg-sub">${items.filter(i=>i.tags.includes(t)).length} 件</span></span><button class="mg-sub" data-tag-delete="${esc(t)}">移除标签</button></div><form data-tag-rename="${esc(t)}" class="mg-row"><input name="newtag" aria-label="修改 ${esc(t)}" value="${esc(t)}" required style="flex:1"><button class="mg-secondary">改名 / 合并</button></form></div>`).join('')}</div><p class="mg-sub" style="margin-top:15px">改为已有标签名称会合并；移除只删除标签关联，物品仍保留。支持撤销。</p>`;}
+function editTags(){let i=items.find(i=>i.id===tagTarget),p=product(i.pid);return header('编辑标签',p.name+' · #'+i.id,true)+`<form id="mg-item-tags"><label class="mg-label">标签，以逗号分隔</label><input name="tags" value="${esc(i.tags.join('，'))}"><label class="mg-label" style="margin-top:20px">应用范围</label><select name="scope"><option value="one">仅当前这一件</option><option value="batch">本批次全部物品</option></select><p class="mg-sub" style="margin:15px 0">其他批次不会自动修改。</p><button class="mg-primary mg-block">保存标签</button></form>`;}
+function info(){let key=state.info;let titles={catalog:'常用资料',backup:'备份与恢复',export:'导出表格'};return header(titles[key],'交互设计预览',true)+(key==='catalog'?`<div class="mg-panel"><h2>类别</h2><div class="mg-chips" style="margin-top:12px">${chips(categories())}</div></div><div class="mg-panel"><h2>品牌</h2><div class="mg-chips" style="margin-top:12px">${chips(brandList())}</div></div><p class="mg-sub">添加物品时可复用或新增。类别、品牌和来源的改名合并将在后续细化。</p>`:`<div class="mg-panel"><h2>${key==='backup'?'完整保存每一段记录':'按自己的方式分析'}</h2><p style="margin-top:12px">${key==='backup'?'备份包含物品、照片、标签、日期精度及生命周期。恢复前展示内容摘要，确认后整体替换本机数据，并保留回退副本。':'表格包含物品资料、批次、数量、状态、价格、标签与日期。表格不替代完整备份。'}</p></div><div class="mg-notice">此处展示流程设计，文件操作将在 Android 应用中实现。</div>`);}
+function render(){const views={home,filters,detail,action,add,stats,manage,tags:tagPage,editTags,info,edit};content.innerHTML='<main class="mg-page" data-screen="'+state.view+'">'+(toast?`<div class="mg-toast" role="status"><span>${esc(toast)}</span>${undo?'<button data-undo>撤销</button>':''}<button data-dismiss aria-label="关闭提示">×</button></div>`:'')+(views[state.view]||home)()+'</main>';content.querySelectorAll('.mg-label').forEach((label,k)=>{if(label.tagName==='LABEL'&&!label.htmlFor&&!label.querySelector('input,select,textarea')){const el=label.nextElementSibling;if(el&&['INPUT','SELECT','TEXTAREA'].includes(el.tagName)){el.id=el.id||'mg-field-'+k;label.htmlFor=el.id;}}});if(state.view==='home')content.querySelector('#mg-list-region').innerHTML=list();root.querySelectorAll('[data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===navigationSection()?'page':'false'));globalThis.lucide?.createIcons({attrs:{width:20,height:20}});}
+function checkpoint(){undo={items:JSON.parse(JSON.stringify(items)),tags:[...tagPool],products:JSON.parse(JSON.stringify(products))};}
+
+// Editing keeps shared product data, purchase batches and individual history distinct.
+let editMode='product',editBatch='',editItem=0;
+function field(label,name,value='',type='text',extra=''){
+  return `<label class="mg-field"><span class="mg-label">${label}</span><input name="${name}" type="${type}" value="${esc(value)}" ${extra}></label>`;
+}
+function selectField(label,name,choices,value){return `<label class="mg-field"><span class="mg-label">${label}</span><select name="${name}">${options(choices,value)}</select></label>`;}
+function edit(){
+  const p=product(state.pid),rows=items.filter(i=>i.pid===p.id&&i.bid===editBatch),i=items.find(i=>i.id===editItem);
+  let body='';
+  if(editMode==='product'){
+    body=`<p class="mg-edit-scope">修改同款所有批次的商品资料 · 共 ${items.filter(i=>i.pid===p.id).length} ${esc(p.unit)}</p>
+    ${field('名称','name',p.name,'text','required')}
+    <div class="mg-two">${field('类别','category',p.category,'text','list="edit-categories" required')}${field('品牌','brand',p.brand,'text','list="edit-brands"')}</div>
+    <datalist id="edit-categories">${options(categories(),'')}</datalist><datalist id="edit-brands">${options(brandList(),'')}</datalist>
+    <div class="mg-two">${field('单位','unit',p.unit,'text','required')}${selectField('性质','kind',['消耗品','耐用品'],p.kind)}</div>
+    <span class="mg-label">图标</span><input type="hidden" name="icon" value="${esc(p.icon)}"><div class="mg-icon-grid">${icons.map(([n,l])=>`<button type="button" data-icon="${n}" aria-label="${l}" aria-pressed="${p.icon===n}">${icon(n)}</button>`).join('')}</div>`;
+  }else if(editMode==='batch'){
+    const first=rows[0],unknown=rows.some(i=>i.cost===null),precision=first.production.length===10?'date':'month';
+    body=`<p class="mg-edit-scope">仅修改本批次 · ${esc(p.name)} · ${rows.length} ${esc(p.unit)}</p>
+    <div class="mg-two">${field('入库数量','count',rows.length,'number','min="1" max="1000" step="1" required')}${field('本批总价（元）','price',unknown?'':(cost(rows)/100).toFixed(2),'number','min="0" step="0.01"')}</div>
+    <p class="mg-sub mg-field">数量是原始入库总数，含已退出物品。减少时仅移除末尾未启用记录；已启用或退出的记录保留。修改数量或总价后，成本按本批全部物品重新分摊。</p>
+    ${unknown?'<p class="mg-sub mg-field">存在未知价格；保持空白可保留各件原价。</p>':''}
+    ${field('持有日 · 未知可留空','acquired',first.acquired,'date',`max="${TODAY}"`)}
+    <div class="mg-field"><div class="mg-between"><label class="mg-label" for="mg-production">生产日期</label><select id="mg-precision" aria-label="生产日期精度"><option value="month" ${precision==='month'?'selected':''}>精确到月</option><option value="date" ${precision==='date'?'selected':''}>精确到日</option></select></div><input id="mg-production" name="production" type="${precision}" value="${esc(first.production)}" max="${precision==='month'?TODAY.slice(0,7):TODAY}"></div>
+    ${selectField('获得方式','method',['购买','赠品','他人赠送','其他'],first.method||'购买')}
+    ${field('来源','source',first.source,'text','list="edit-sources"')}<datalist id="edit-sources">${options([...new Set(items.map(i=>i.source).filter(Boolean))],'')}</datalist>
+    <label class="mg-field"><span class="mg-label">本批备注</span><textarea name="note">${esc(first.batchNote||'')}</textarea></label>`;
+  }else{
+    body=`<p class="mg-edit-scope">仅修改第 ${i.id} 件 · ${esc(p.name)}。价格和生产日期请在所属批次中修改。</p>
+    <label class="mg-field"><span class="mg-label">当前状态</span><select name="status" id="mg-new-status">${[['stock','库存中'],['active','在用'],['out','已退出']].map(([v,l])=>`<option value="${v}" ${v===i.state?'selected':''}>${l}</option>`).join('')}</select></label>
+    <div id="mg-history-fields" ${i.state==='stock'?'hidden':''}>${field('启用日 · 未知可留空','started',i.started,'date',`max="${TODAY}"`)}<div id="mg-exit-fields" ${i.state!=='out'?'hidden':''}>${field('退出日 · 未知可留空','ended',i.ended,'date',`max="${TODAY}"`)}${selectField('退出原因','reason',exitReasons(p.kind),i.reason||(p.kind==='耐用品'?'退役':'用完'))}</div></div>
+    ${field('标签 · 用逗号分隔','tags',i.tags.join('，'))}<label class="mg-field"><span class="mg-label">单件备注</span><textarea name="note">${esc(i.note||'')}</textarea></label>
+    <p class="mg-sub">这是录入纠错。改回库存会清除启用和退出日期；改回在用会清除退出日期。保存后可撤销。</p>`;
+  }
+  return header({product:'编辑商品资料',batch:'编辑入库批次',item:'编辑单件记录'}[editMode],p.name,true)+`<form id="mg-edit-form">${body}<p id="mg-error" class="mg-error" role="alert"></p><div class="mg-two"><button type="button" data-cancel-edit class="mg-secondary">取消</button><button type="submit" class="mg-primary">保存修改</button></div></form>`;
+}
+function dateError({acquired='',production='',started='',ended=''}){
+  if([acquired,started,ended].some(v=>v&&v>TODAY))return '日期不能晚于今天。';
+  if(production&&(production>(production.length===7?TODAY.slice(0,7):TODAY)))return '生产日期不能晚于今天。';
+  if(production&&acquired&&production>(production.length===7?acquired.slice(0,7):acquired))return '生产日期晚于持有日，请核对。';
+  if(started&&acquired&&started<acquired||ended&&acquired&&ended<acquired||ended&&started&&ended<started)return '日期顺序应为持有、启用、退出；未知日期可以留空。';
+  return '';
+}
+function saveEdit(d){
+  const p=product(state.pid),get=k=>String(d.get(k)??'').trim();
+  if(editMode==='product'){
+    if(!get('name')||!get('category')||!get('unit'))return '请填写名称、类别和单位。';
+    if(get('kind')==='耐用品'&&items.some(i=>i.pid===p.id&&i.reason==='用完'))return '此商品有已用完记录，请先纠正相关单件的退出原因，再改为耐用品。';
+    checkpoint();['name','category','brand','unit','kind','icon'].forEach(k=>p[k]=get(k));
+  }else if(editMode==='batch'){
+    let rows=items.filter(i=>i.pid===p.id&&i.bid===editBatch),first=rows[0],count=Number(get('count')),raw=get('price');
+    if(!Number.isInteger(count)||count<1||count>1000)return '数量应为 1—1000 的整数。';
+    if(raw!==''&&(!Number.isFinite(Number(raw))||Number(raw)<0||Number(raw)>1e9))return '请填写有效的非负价格。';
+    const minimum=rows.filter(i=>i.state!=='stock').length;
+    if(count<minimum)return `本批已有 ${minimum} 件启用或退出，不能减少到此数量；请先修正相关记录。`;
+    const update={acquired:get('acquired'),production:get('production'),source:get('source'),method:get('method'),batchNote:get('note')};
+    for(const i of rows){const err=dateError({...i,...update});if(err)return err;}
+    const original=rows.some(i=>i.cost===null)?'':(cost(rows)/100).toFixed(2),repricing=raw!==original||count!==rows.length;
+    checkpoint();
+    if(count<rows.length){const removed=new Set(rows.filter(i=>i.state==='stock').slice().reverse().slice(0,rows.length-count).map(i=>i.id));items=items.filter(i=>!removed.has(i.id));}
+    if(count>rows.length){for(let k=rows.length;k<count;k++)items.push({...first,...update,id:nextId++,tags:[...first.tags],state:'stock',started:'',ended:'',reason:'',note:'',cost:null});}
+    rows=items.filter(i=>i.pid===p.id&&i.bid===editBatch);
+    const cents=raw===''?null:Math.round(Number(raw)*100);
+    rows.forEach((i,k)=>{Object.assign(i,update);if(repricing)i.cost=cents===null?null:Math.floor(cents/count)+(k<cents%count?1:0);});
+  }else{
+    const i=items.find(i=>i.id===editItem),status=get('status');
+    const update={state:status,started:status==='stock'?'':get('started'),ended:status==='out'?get('ended'):'',reason:status==='out'?get('reason'):'',tags:splitTags(get('tags')),note:get('note')};
+    const err=dateError({...i,...update});if(err)return err;
+    checkpoint();Object.assign(i,update);tagPool=[...new Set([...tagPool,...i.tags])];
+  }
+  toast='修改已保存，列表与统计已更新';state.view='detail';return '';
+}
+
+// Cost and count are additive; mean price is compared, never sliced into a pie.
+function statsNav(){return `<div class="mg-stats-tabs"><button data-stats-tab="holdings" aria-pressed="${state.statsTab!=='flow'}">当前持有</button><button data-stats-tab="flow" aria-pressed="${state.statsTab==='flow'}">流入与消耗</button></div>`;}
+function holdingsGroups(){
+  const owned=filtered(true).filter(i=>i.state!=='out'),byCategory=state.category==='全部类别',groups=new Map();
+  owned.forEach(i=>{const p=product(i.pid),name=byCategory?p.category:(p.brand||'无品牌');if(!groups.has(name))groups.set(name,[]);groups.get(name).push(i);});
+  return {owned,byCategory,groups:[...groups].map(([name,a])=>{const known=a.filter(i=>i.cost!==null);return {name,items:a,count:a.length,total:cost(a),known:known.length,avg:known.length?cost(known)/known.length:null,kinds:new Set(a.map(i=>i.pid)).size};}).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name))};
+}
+function chartColor(name){const palette=['var(--mg-chart-1)','var(--mg-chart-2)','var(--mg-chart-3)','var(--mg-chart-4)','var(--mg-chart-5)','var(--mg-chart-6)'];const names=[...new Set([...products.map(p=>p.category),...products.map(p=>p.brand||'无品牌')])];return palette[Math.max(0,names.indexOf(name))%palette.length];}
+function compositionChart(groups,metric){
+  const isCount=metric==='count',sum=groups.reduce((s,g)=>s+(isCount?g.count:g.total),0),label=isCount?'持有件数':'持有成本';
+  if(!sum)return `<div class="mg-empty">${groups.length?'当前已记录成本为 0，暂无金额占比；可切换件数查看。':'暂无持有物品，试试调整筛选条件。'}</div>`;
+  let offset=0;
+  const arcs=groups.map(g=>{const value=isCount?g.count:g.total,share=value/sum*100;
+    const arc=`<circle cx="90" cy="90" r="72" pathLength="100" fill="none" stroke="${chartColor(g.name)}" stroke-width="16" stroke-dasharray="${share} ${100-share}" stroke-dashoffset="${-offset}" transform="rotate(-90 90 90)"><title>${esc(g.name)}：${isCount?value+' 件':money(value)}，${share.toFixed(1)}%</title></circle>`;offset+=share;return value?arc:'';}).join('');
+  return `<div class="mg-composition"><div class="mg-donut"><svg viewBox="0 0 180 180" role="img" aria-label="${label}占比">${arcs}</svg><div class="mg-donut-label"><span class="mg-sub">${label}</span><span class="mg-ring-value">${isCount?sum:money(sum)}</span>${isCount?'<span class="mg-sub">件</span>':''}</div></div><div class="mg-legend">${groups.map(g=>{const v=isCount?g.count:g.total;return `<div class="mg-legend-row"><span class="mg-dot" style="background:${chartColor(g.name)}"></span><span>${esc(g.name)}<small>${isCount?g.count+' 件':money(g.total)}</small></span><span class="mg-percent">${(v/sum*100).toFixed(1)}%</span></div>`;}).join('')}</div></div>`;
+}
+function averagesChart(groups){
+  const rows=[...groups].sort((a,b)=>(b.avg??-1)-(a.avg??-1)),max=Math.max(1,...rows.map(g=>g.avg||0));
+  return `<div class="mg-averages" role="group" aria-label="平均购入单价对比，人民币每件">${rows.map(g=>`<div class="mg-average-row"><div class="mg-between"><span>${esc(g.name)}</span><span>${g.avg===null?'未记价':money(g.avg)+' / 件'}</span></div><div class="mg-average-track"><div style="width:${(g.avg||0)/max*100}%;background:${chartColor(g.name)}"></div></div><span class="mg-sub">${g.known} 件已知价格样本</span></div>`).join('')||'<p class="mg-sub">暂无可比较的物品</p>'}</div>`;
+}
+function stats(){
+  if(state.statsTab==='flow')return flowStats();
+  const {owned,byCategory,groups}=holdingsGroups(),known=owned.filter(i=>i.cost!==null),total=cost(owned),average=known.length?total/known.length:null,metric=state.metric||'cost';
+  const title=byCategory?'类别构成':'品牌构成';
+  return header('持有与消耗','MYGOODS / INSIGHTS')+statsNav()+statsFilters()+`
+  <div class="mg-wealth"><span class="mg-kicker">当前持有成本</span><div class="mg-wealth-value">${money(total)}</div><div class="mg-wealth-meta"><span>${owned.length} 件持有 <small> / ${new Set(owned.map(i=>i.pid)).size} 种商品</small></span><span>均价 ${average===null?'—':money(average)}</span></div><p class="mg-sub">${owned.length-known.length?'其中 '+(owned.length-known.length)+' 件未记价，成本与均价仅含已知价格。':'原始购入成本 · 库存与在用合计'}</p></div>
+  <section class="mg-chart-section"><div class="mg-between"><h2>${title}</h2><span class="mg-sub">${groups.length} 个${byCategory?'类别':'品牌'}</span></div><div class="mg-metric-tabs" aria-label="构成图指标">${[['cost','成本占比'],['count','件数占比'],['avg','均价对比']].map(([v,l])=>`<button data-metric="${v}" aria-pressed="${metric===v}">${l}</button>`).join('')}</div>${metric==='avg'?averagesChart(groups):compositionChart(groups,metric)}<p class="mg-sub">${metric==='avg'?'均价 = 已知购入成本 ÷ 已记价件数，不计算均价占比。':'占比基于当前筛选后的持有物品，不含已退出。'}</p></section>
+  <section class="mg-comparison"><div class="mg-between"><h2>${byCategory?'类别':'品牌'}明细</h2><span class="mg-sub">金额 / 件数 / 均价</span></div>${groups.map(g=>`<article class="mg-group" data-group="${esc(g.name)}"><div class="mg-between"><span class="mg-group-title"><span class="mg-dot" style="background:${chartColor(g.name)}"></span>${esc(g.name)}</span><span class="mg-sub">${g.kinds} 种 · ${qty(g.items)}</span></div><div class="mg-three"><div><span class="mg-sub">持有成本</span><p class="mg-value" data-value="cost">${money(g.total)}</p></div><div><span class="mg-sub">持有件数</span><p class="mg-value" data-value="count">${g.count} <small>件</small></p></div><div><span class="mg-sub">平均单价</span><p class="mg-value" data-value="avg">${g.avg===null?'—':money(g.avg)}</p></div></div><div class="mg-group-foot"><span>成本占比 ${total?(g.total/total*100).toFixed(1)+'%':'—'}</span><span>件数占比 ${owned.length?(g.count/owned.length*100).toFixed(1)+'%':'—'}</span>${g.known<g.count?'<span>未记价 '+(g.count-g.known)+' 件</span>':''}</div></article>`).join('')||'<div class="mg-empty">没有符合条件的持有物品</div>'}</section>
+  <p class="mg-footnote">“件”表示独立物品数量，不换算重量或容量。跨类别、规格的均价仅作购入结构参考。</p>`;
+}
+function navigationSection(){
+  if(state.view==='filters')return state.filterReturn;
+  if(['detail','action','add','editTags','edit'].includes(state.view))return 'home';
+  if(['tags','info'].includes(state.view))return 'manage';
+  return state.view;
+}
+function exitReasons(kind){return kind==='耐用品'?['退役','赠送','丢弃','出售','遗失']:['用完','赠送','丢弃','出售','遗失','退役'];}
+
+function splitTags(v){return [...new Set(v.split(/[,，]/).map(t=>t.trim()).filter(Boolean))];}
+function back(){if(state.view==='filters'){filterDraft=null;state.view=state.filterReturn;}else state.view=state.view==='add'?addReturn:state.view==='action'||state.view==='editTags'||state.view==='edit'?'detail':state.view==='tags'||state.view==='info'?'manage':'home';}
+root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.form){e.preventDefault();if(e.target.form.reportValidity())e.target.form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}});
+root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.form&&b.type==='submit'){e.preventDefault();if(b.form.reportValidity())b.form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));return;}
+if(b.dataset.nav){filterDraft=null;state.view=b.dataset.nav;}
+else if(b.hasAttribute('data-edit-product')){editMode='product';state.view='edit';}
+else if(b.dataset.editBatch){editMode='batch';editBatch=b.dataset.editBatch;state.view='edit';}
+else if(b.dataset.editItem){editMode='item';editItem=Number(b.dataset.editItem);state.view='edit';}
+else if(b.hasAttribute('data-cancel-edit')){state.view='detail';}
+else if(b.dataset.metric){state.metric=b.dataset.metric;}
+else if(b.dataset.statsTab){state.statsTab=b.dataset.statsTab;}
+else if(b.hasAttribute('data-add')){addPrefill=null;addReturn=state.view;state.view='add';}
+else if(b.hasAttribute('data-back'))back();
+else if(b.dataset.status){state.status=b.dataset.status;}
+else if(b.hasAttribute('data-filters')){state.filterReturn=state.view;filterDraft=filterValues();filterTagQuery='';state.view='filters';}
+else if(b.hasAttribute('data-filter-done')){if(filterDraft)Object.assign(state,filterValues(filterDraft));filterDraft=null;state.view=state.filterReturn;}
+else if(b.hasAttribute('data-reset-filters')){filterDraft=defaultFilters();filterTagQuery='';}
+else if(b.dataset.removeFilter){state[b.dataset.removeFilter]=b.dataset.removeFilter==='brand'?'全部品牌':'';}
+else if(b.dataset.removeTag){state.tags=state.tags.filter(t=>t!==b.dataset.removeTag);}
+else if(b.hasAttribute('data-sort'))state.sort=state.sort==='recent'?'production':'recent';
+else if(b.hasAttribute('data-clear')){Object.assign(state,defaultFilters());}
+else if(b.dataset.tagFilter){let t=b.dataset.tagFilter;filterDraft.tags=filterDraft.tags.includes(t)?filterDraft.tags.filter(x=>x!==t):[...filterDraft.tags,t];}
+else if(b.dataset.detail){state.pid=b.dataset.detail;state.view='detail';}
+else if(b.hasAttribute('data-restock')){addPrefill=product(state.pid);addReturn='detail';state.view='add';}
+else if(b.dataset.action){actionBatch=b.dataset.batch;actionType=b.dataset.action;state.view='action';}
+else if(b.dataset.editTags){tagTarget=Number(b.dataset.editTags);state.view='editTags';}
+else if(b.dataset.manage){if(b.dataset.manage==='tags')state.view='tags';else{state.info=b.dataset.manage;state.view='info';}}
+else if(b.hasAttribute('data-undo')){items=undo.items;tagPool=undo.tags;products.splice(0,products.length,...undo.products);state.tags=state.tags.filter(t=>tagPool.includes(t));undo=null;toast='已撤销，数量与统计已恢复';if(!product(state.pid))state.view='home';else if(['edit','editTags','action'].includes(state.view))state.view='detail';}
+else if(b.hasAttribute('data-dismiss'))toast='';
+else if(b.dataset.tagDelete){checkpoint();let t=b.dataset.tagDelete;items.forEach(i=>i.tags=i.tags.filter(x=>x!==t));tagPool=tagPool.filter(x=>x!==t);state.tags=state.tags.filter(x=>x!==t);toast='已移除标签，物品保留';}
+else if(b.dataset.addTag){let input=content.querySelector('#mg-add-tags');input.value=[...new Set([...splitTags(input.value),b.dataset.addTag])].join('，');return;}
+else if(b.dataset.icon){content.querySelector('input[name=icon]').value=b.dataset.icon;content.querySelectorAll('[data-icon]').forEach(x=>x.setAttribute('aria-pressed',x===b));return;}
+else return;
+render();remember();});
+root.addEventListener('input',e=>{let el=e.target;if(el.id==='mg-action-count'){const n=Number(el.value);content.querySelectorAll('input[name=ids]').forEach((c,k)=>c.checked=k<n);}if(el.name==='ids'){content.querySelector('#mg-action-count').value=content.querySelectorAll('input[name=ids]:checked').length;}if(el.id==='mg-search'){state.query=el.value;content.querySelector('#mg-list-region').innerHTML=list();globalThis.lucide?.createIcons();remember();}if(el.id==='mg-filter-query'&&filterDraft)filterDraft.query=el.value;if(el.id==='mg-tag-search'){filterTagQuery=el.value;content.querySelector('#mg-filter-tags').innerHTML=filterTags(filterTagQuery);}});
+root.addEventListener('change',e=>{let el=e.target;if(el.id==='mg-stat-category'){chooseCategory(state,el.value);render();remember();return;}if(filterDraft&&['mg-category','mg-brand','mg-match'].includes(el.id)){if(el.id==='mg-category')chooseCategory(filterDraft,el.value);else filterDraft[el.id==='mg-brand'?'brand':'mode']=el.value;render();return;}let mapping={'mg-category':'category','mg-brand':'brand','mg-match':'mode','mg-reason':'reason','mg-period':'period','mg-from':'from','mg-to':'to'};if(mapping[el.id]){state[mapping[el.id]]=el.value;render();remember();}if(el.id==='mg-precision'){let input=content.querySelector('#mg-production'),old=input.value;input.value='';input.type=el.value;input.max=el.value==='month'?'2026-11':TODAY;if(old&&el.value==='month')input.value=old.slice(0,7);}if(el.id==='mg-new-status'){content.querySelector('#mg-history-fields').hidden=el.value==='stock';content.querySelector('#mg-exit-fields').hidden=el.value!=='out';}if(el.name==='kind'&&el.form?.id==='mg-add-form'){const reason=el.form.elements.reason,allowed=exitReasons(el.value);reason.innerHTML=options(allowed,allowed.includes(reason.value)?reason.value:allowed[0]);}if(el.id==='mg-name'){let p=products.find(p=>p.name===el.value);if(p){let f=el.form,t=items.filter(i=>i.pid===p.id).at(-1);['brand','category','unit','kind','icon'].forEach(k=>f.elements[k].value=p[k]);f.elements.tags.value=t?.tags.join('，')||'';f.elements.reason.innerHTML=options(exitReasons(p.kind),exitReasons(p.kind)[0]);content.querySelectorAll('[data-icon]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.icon===p.icon));}}});
+root.addEventListener('submit',e=>{e.preventDefault();let f=e.target,d=new FormData(f);let error=msg=>{content.querySelector('#mg-error').textContent=msg;};
+if(f.id==='mg-edit-form'){const problem=saveEdit(d);if(problem)return error(problem);}
+else if(f.id==='mg-action-form'){let ids=d.getAll('ids').map(Number),date=String(d.get('date'));let selected=items.filter(i=>ids.includes(i.id));if(!selected.length)return error('请至少选择一件物品。');if(date>TODAY||selected.some(i=>date<(i.acquired||'')||(actionType!=='start'&&date<(i.started||''))))return error('请核对日期：不能早于持有或启用日期，也不能晚于今天。');checkpoint();selected.forEach(i=>{if(actionType==='start'){i.state='active';i.started=date;}else{i.state='out';i.ended=date;i.reason=actionType==='other'?String(d.get('reason')):product(i.pid).kind==='耐用品'?'退役':'用完';}});toast=`已${actionType==='start'?'启用':actionType==='finish'?(product(state.pid).kind==='耐用品'?'退役':'用完'):String(d.get('reason'))} ${selected.length} ${product(state.pid).unit}`;state.view='detail';}
+else if(f.id==='mg-add-form'){let name=String(d.get('name')).trim(),count=Number(d.get('count')),acquired=String(d.get('acquired')),production=String(d.get('production')),status=String(d.get('status')),started=status==='stock'?'':String(d.get('started')),ended=status==='out'?String(d.get('ended')):'',price=String(d.get('price'));if(!name||!Number.isInteger(count)||count<1||count>1000)return error('请填写名称，以及 1—1000 的整数数量。');const problem=dateError({acquired,production,started,ended});if(problem)return error(problem);let tags=splitTags(String(d.get('tags'))),brand=String(d.get('brand')).trim(),category=String(d.get('category')).trim()||'未分类',unit=String(d.get('unit')).trim()||'件',kind=String(d.get('kind'));let reason=String(d.get('reason'));if(status==='out'&&kind==='耐用品'&&reason==='用完')return error('耐用品请选择退役或其他退出原因。');checkpoint();let p=products.find(p=>p.name===name&&p.brand===brand&&p.category===category&&p.unit===unit&&p.kind===kind);if(!p){p={id:'new'+nextId,name,brand,category,unit,kind,icon:String(d.get('icon'))};products.push(p);}let cents=price===''?null:Math.round(Number(price)*100),bid='N'+nextId;for(let j=0;j<count;j++)items.push({id:nextId++,pid:p.id,bid,cost:cents===null?null:Math.floor(cents/count)+(j<cents%count?1:0),acquired,production,tags:[...tags],state:status,started,ended,reason:status==='out'?reason:'',source:String(d.get('source')),method:String(d.get('method')),note:String(d.get('note'))});tagPool=[...new Set([...tagPool,...tags])];state.pid=p.id;state.view='detail';toast=`已入库 ${count} ${unit} · ${name}`;}
+else if(f.id==='mg-tag-create'){let t=String(d.get('tag')).trim();if(!t)return;checkpoint();tagPool=[...new Set([...tagPool,t])];toast='标签已保存';}
+else if(f.hasAttribute('data-tag-rename')){let old=f.dataset.tagRename,t=String(d.get('newtag')).trim();if(!t||t===old)return;checkpoint();items.forEach(i=>i.tags=[...new Set(i.tags.map(x=>x===old?t:x))]);tagPool=[...new Set(tagPool.map(x=>x===old?t:x))];state.tags=[...new Set(state.tags.map(x=>x===old?t:x))];toast='标签已改名或合并';}
+else if(f.id==='mg-item-tags'){let i=items.find(i=>i.id===tagTarget),tags=splitTags(String(d.get('tags')));checkpoint();items.filter(x=>d.get('scope')==='batch'?x.bid===i.bid:x.id===i.id).forEach(x=>x.tags=[...tags]);tagPool=[...new Set([...tagPool,...tags])];toast='标签已更新';state.view='detail';}
+render();remember();});
+render();
+if(globalThis.Tweak){const design={roundness:22};const phone=root.querySelector('.mg-phone');const tweak=new Tweak({container:phone,onChange:()=>{phone.style.borderRadius=design.roundness+'px';}});tweak.addSlider(design,'roundness',{label:'界面圆角',min:12,max:36,unit:'px'});}
+})();
+</script>

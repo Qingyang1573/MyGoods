@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp" android:height="32dp"
+    android:viewportWidth="32" android:viewportHeight="32">
+    <path
+        android:fillColor="@color/goods_aqua"
+        android:pathData="M2,15 L20,10 L30,14 L29,24 L11,29 L2,24 Z" />
+    <path
+        android:fillColor="@color/goods_denim"
+        android:pathData="M11,19 L30,14 L29,24 L11,29 Z" />
+    <path
+        android:fillColor="@color/goods_mint"
+        android:pathData="M2,15 L20,10 L30,14 L11,20 Z" />
+    <path
+        android:fillColor="@color/goods_pine"
+        android:pathData="M9,15 L21,12 L24,13.5 L12,17 Z" />
+    <path
+        android:fillColor="@color/goods_white"
+        android:pathData="M10,15 Q11,10 7,7 Q13,8 16,4 Q19,9 23,12.7 L13,16 Z" />
+</vector>
